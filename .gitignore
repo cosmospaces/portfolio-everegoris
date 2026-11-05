@@ -4,5 +4,15 @@ dist/
 coverage/
 .DS_Store
 *.log
+
+# Environment variables and local overrides
 .env*
 !.env.example
+
+# Local secrets and private keys
+.secrets/
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
