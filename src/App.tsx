@@ -4,16 +4,19 @@ import { Footer } from './components/layout/Footer';
 import { HomePage } from './pages/HomePage';
 import { CaseStudyPage } from './pages/CaseStudyPage';
 import { ProjectData } from './types';
+import { projectsData } from './data/portfolioData';
+
+type AppView = 'home' | ProjectData['id'];
 
 export default function App() {
-  const [currentView, setCurrentView] = useState<'home' | 'clinic' | 'maintenance' | 'studentservice'>('home');
+  const [currentView, setCurrentView] = useState<AppView>('home');
 
   // Handle URL hash routing on initial load and browser back/forward
   useEffect(() => {
     const handleHash = () => {
       const hash = window.location.hash.replace('#/', '').replace('#', '');
-      if (hash === 'clinic' || hash === 'maintenance' || hash === 'studentservice') {
-        setCurrentView(hash as any);
+      if (projectsData.some(project => project.id === hash)) {
+        setCurrentView(hash as ProjectData['id']);
       } else if (hash === 'about' || hash === 'works' || hash === 'contact') {
         setCurrentView('home');
         setTimeout(() => {
@@ -30,7 +33,7 @@ export default function App() {
     return () => window.removeEventListener('hashchange', handleHash);
   }, []);
 
-  const navigateTo = (view: 'home' | 'clinic' | 'maintenance' | 'studentservice', sectionId?: string) => {
+  const navigateTo = (view: AppView, sectionId?: string) => {
     if (view === 'home') {
       window.location.hash = sectionId ? `#${sectionId}` : '';
       setCurrentView('home');

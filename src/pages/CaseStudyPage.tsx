@@ -17,7 +17,7 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({
   onNavigateProject,
   onBackToWorks,
 }) => {
-  const [selectedImage, setSelectedImage] = useState<{ src: string; title: string; desc: string } | null>(null);
+  const [selectedImage, setSelectedImage] = useState<{ images: string[]; index: number; title: string; desc: string } | null>(null);
 
   const projectIndex = projectsData.findIndex(p => p.id === projectId);
   const project = projectsData[projectIndex] || projectsData[0];
@@ -30,8 +30,19 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [projectId]);
 
+  useEffect(() => {
+    if (!selectedImage) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setSelectedImage(null);
+      if (event.key === 'ArrowRight') setSelectedImage(current => current && ({ ...current, index: (current.index + 1) % current.images.length }));
+      if (event.key === 'ArrowLeft') setSelectedImage(current => current && ({ ...current, index: (current.index - 1 + current.images.length) % current.images.length }));
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selectedImage]);
+
   return (
-    <div className="w-full bg-[#0a0a0a] font-sans pb-24">
+    <div className="w-full bg-[#0a0a0a] font-sans pb-24 [&_p]:text-justify">
       {/* Top Breadcrumb & Quick Back Navigation */}
       <div className="border-b border-[#1f1f1f] bg-[#0d0d0d]/80 backdrop-blur-xs sticky top-16 z-30">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between font-mono text-xs text-neutral-400">
@@ -88,7 +99,7 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({
             {project.subtitle}
           </p>
 
-          <p className="text-sm sm:text-base text-neutral-400 leading-relaxed max-w-3xl mb-12">
+          <p className="text-sm sm:text-base text-neutral-400 leading-relaxed mb-12">
             {project.heroDescription}
           </p>
 
@@ -257,7 +268,34 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({
           </div>
         </section>
 
-        {/* INTERACTIVE PROTOTYPE SECTION */}
+        {project.walkthrough ? (
+          <section id="system-walkthrough" className="space-y-6">
+            <div className="w-full">
+              <span className="font-mono text-xs uppercase tracking-widest text-neutral-400 block mb-1">
+                SYSTEM WALKTHROUGH
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight mb-3">
+                Explore the interface.
+              </h2>
+              <p className="text-sm sm:text-base text-neutral-400 leading-relaxed">
+                {project.walkthrough.overview}
+              </p>
+            </div>
+
+            <div className="divide-y divide-[#222222] border-y border-[#222222]">
+              {project.walkthrough.items.map((item, index) => (
+                <article key={item.title} className="grid grid-cols-[2rem_1fr] sm:grid-cols-[3rem_1fr] gap-3 sm:gap-5 py-5 sm:py-6">
+                  <span className="font-mono text-xs text-neutral-500 pt-1">{String(index + 1).padStart(2, '0')}</span>
+                  <div>
+                    <h3 className="text-base sm:text-lg font-semibold text-white mb-1.5">{item.title}</h3>
+                    <p className="text-sm text-neutral-400 leading-relaxed">{item.description}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        ) : (
+        /* INTERACTIVE PROTOTYPE SECTION */
         <section id="interactive-prototype" className="space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <div>
@@ -279,6 +317,7 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({
           {project.id === 'maintenance' && <MaintenanceInteractiveDemo />}
           {project.id === 'studentservice' && <StudentServicesInteractiveDemo />}
         </section>
+        )}
 
         {/* Results & Reflections */}
         {project.resultsAndReflections && project.resultsAndReflections.length > 0 && (
@@ -319,21 +358,29 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({
                 key={idx}
                 className="rounded-2xl overflow-hidden border border-[#242424] bg-[#141414] shadow-xl group"
               >
-                <div className="relative overflow-hidden bg-[#101010] cursor-pointer" onClick={() => setSelectedImage({ src: design.image, title: design.title, desc: design.description })}>
+                <button
+                  type="button"
+                  aria-label={`View ${design.title}${design.screens?.length ? `, screen 1 of ${design.screens.length}` : ''}`}
+                  className="relative block w-full overflow-hidden bg-[#101010] cursor-pointer text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-neutral-200"
+                  onClick={() => setSelectedImage({ images: design.screens?.length ? design.screens : [design.image], index: 0, title: design.title, desc: design.description })}
+                >
                   <img
                     src={design.image}
                     alt={design.title}
                     loading="lazy"
                     className="w-full h-auto object-cover object-top transition-transform duration-500 group-hover:scale-[1.01]"
                   />
-                  <div className="absolute top-4 right-4 p-2 rounded-lg bg-[#0a0a0a]/80 text-neutral-300 border border-[#2a2a2a] opacity-0 group-hover:opacity-100 transition-opacity">
-                    <Maximize2 className="w-4 h-4" />
+                  <div className="absolute top-4 right-4 flex items-center gap-2 rounded-full bg-[#0a0a0a]/85 pl-3 pr-1.5 py-1.5 text-xs text-white border border-[#343434] opacity-100 transition-opacity">
+                    <span>{design.screens?.length ? 'View all screens' : 'View screen'}</span>
+                    {design.screens && design.screens.length > 1 ? (
+                      <span className="grid size-8 place-items-center rounded-full bg-white text-black"><ArrowRight className="size-4" /></span>
+                    ) : <Maximize2 className="w-4 h-4" />}
                   </div>
-                </div>
+                </button>
 
                 <figcaption className="p-6 border-t border-[#222222] bg-[#121212]">
                   <div className="flex items-center gap-2 mb-1.5">
-                    <span className="text-xs font-mono text-neutral-500">0{idx + 1}</span>
+                    <span className="text-xs font-mono text-neutral-500">{String(idx + 1).padStart(2, '0')}</span>
                     <h3 className="text-base font-semibold text-white">{design.title}</h3>
                   </div>
                   <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed">
@@ -346,31 +393,29 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({
         </section>
 
         {/* Previous / Next Project Navigation Bar */}
-        <nav className="pt-12 border-t border-[#1f1f1f] grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <nav aria-label="Navigate between case studies" className="pt-8 border-t border-[#1f1f1f] grid grid-cols-1 sm:grid-cols-2">
           <button
+            aria-label={`Previous project: ${prevProject.title}`}
             onClick={() => onNavigateProject(prevProject.id)}
-            className="p-6 rounded-2xl bg-[#121212] border border-[#222222] hover:border-neutral-500 text-left transition-all group flex flex-col justify-between"
+            className="group flex min-h-20 items-center gap-4 py-4 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-300"
           >
-            <div className="flex items-center gap-2 text-xs font-mono text-neutral-400 mb-2">
-              <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-1" />
-              <span>PREVIOUS PROJECT</span>
-            </div>
-            <p className="text-lg font-semibold text-white group-hover:text-neutral-200">
-              {prevProject.title}
-            </p>
+            <ArrowLeft className="w-4 h-4 shrink-0 text-neutral-500 transition-transform group-hover:-translate-x-1" aria-hidden="true" />
+            <span className="min-w-0">
+              <span className="mb-1 block font-mono text-[10px] uppercase tracking-wider text-neutral-500">Previous project</span>
+              <span className="block text-base font-semibold leading-snug text-neutral-300 transition-colors group-hover:text-white sm:text-lg">{prevProject.title}</span>
+            </span>
           </button>
 
           <button
+            aria-label={`Next project: ${nextProject.title}`}
             onClick={() => onNavigateProject(nextProject.id)}
-            className="p-6 rounded-2xl bg-[#121212] border border-[#222222] hover:border-neutral-500 text-right transition-all group flex flex-col justify-between"
+            className="group flex min-h-20 items-center justify-end gap-4 border-t border-[#242424] py-4 text-right focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-300 sm:border-t-0 sm:pl-8"
           >
-            <div className="flex items-center justify-end gap-2 text-xs font-mono text-neutral-400 mb-2">
-              <span>NEXT PROJECT</span>
-              <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-            </div>
-            <p className="text-lg font-semibold text-white group-hover:text-neutral-200">
-              {nextProject.title}
-            </p>
+            <span className="min-w-0">
+              <span className="mb-1 block font-mono text-[10px] uppercase tracking-wider text-neutral-500">Next project</span>
+              <span className="block text-base font-semibold leading-snug text-neutral-300 transition-colors group-hover:text-white sm:text-lg">{nextProject.title}</span>
+            </span>
+            <ArrowRight className="w-4 h-4 shrink-0 text-neutral-500 transition-transform group-hover:translate-x-1" aria-hidden="true" />
           </button>
         </nav>
       </main>
@@ -378,8 +423,19 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({
       {/* Fullscreen Lightbox Modal for Final Design Screenshots */}
       {selectedImage && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${selectedImage.title} screens`}
           className="fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex flex-col items-center justify-center p-4 sm:p-8"
           onClick={() => setSelectedImage(null)}
+          onTouchStart={event => { (event.currentTarget as HTMLDivElement).dataset.touchX = String(event.touches[0].clientX); }}
+          onTouchEnd={event => {
+            const startX = Number((event.currentTarget as HTMLDivElement).dataset.touchX);
+            const delta = event.changedTouches[0].clientX - startX;
+            if (Math.abs(delta) > 48 && selectedImage.images.length > 1) {
+              setSelectedImage(current => current && ({ ...current, index: (current.index + (delta < 0 ? 1 : -1) + current.images.length) % current.images.length }));
+            }
+          }}
         >
           <button
             onClick={() => setSelectedImage(null)}
@@ -389,14 +445,21 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({
             <X className="w-6 h-6" />
           </button>
 
-          <div className="max-w-5xl max-h-[85vh] overflow-auto rounded-xl border border-[#333] bg-[#111]" onClick={e => e.stopPropagation()}>
+          <div className="relative w-full max-w-5xl max-h-[85vh] overflow-auto rounded-xl border border-[#333] bg-[#111]" onClick={e => e.stopPropagation()}>
             <img
-              src={selectedImage.src}
-              alt={selectedImage.title}
+              src={selectedImage.images[selectedImage.index]}
+              alt={`${selectedImage.title}, screen ${selectedImage.index + 1} of ${selectedImage.images.length}`}
               className="w-full h-auto object-contain max-h-[75vh]"
             />
+            {selectedImage.images.length > 1 && <>
+              <button type="button" aria-label="Previous screen" onClick={() => setSelectedImage(current => current && ({ ...current, index: (current.index - 1 + current.images.length) % current.images.length }))} className="absolute left-3 top-1/2 -translate-y-1/2 grid size-11 place-items-center rounded-full bg-[#222]/90 text-white border border-[#444] hover:bg-[#333] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"><ArrowLeft className="size-5" /></button>
+              <button type="button" aria-label="Next screen" onClick={() => setSelectedImage(current => current && ({ ...current, index: (current.index + 1) % current.images.length }))} className="absolute right-3 top-1/2 -translate-y-1/2 grid size-11 place-items-center rounded-full bg-[#222]/90 text-white border border-[#444] hover:bg-[#333] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"><ArrowRight className="size-5" /></button>
+            </>}
             <div className="p-4 border-t border-[#222] bg-[#161616]">
-              <h4 className="text-sm font-semibold text-white">{selectedImage.title}</h4>
+              <div className="flex items-center justify-between gap-4">
+                <h4 className="text-sm font-semibold text-white">{selectedImage.title}</h4>
+                {selectedImage.images.length > 1 && <span aria-live="polite" className="shrink-0 font-mono text-xs text-neutral-400">{selectedImage.index + 1} / {selectedImage.images.length}</span>}
+              </div>
               <p className="text-xs text-neutral-400 mt-1">{selectedImage.desc}</p>
             </div>
           </div>

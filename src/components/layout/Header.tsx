@@ -1,9 +1,12 @@
 import React, { useState } from 'react';
 import { Menu, X, ArrowLeft } from 'lucide-react';
+import { ProjectData } from '../../types';
+
+type HeaderView = 'home' | ProjectData['id'];
 
 interface HeaderProps {
-  currentView: 'home' | 'clinic' | 'maintenance' | 'studentservice';
-  onNavigate: (view: 'home' | 'clinic' | 'maintenance' | 'studentservice', sectionId?: string) => void;
+  currentView: HeaderView;
+  onNavigate: (view: HeaderView, sectionId?: string) => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {

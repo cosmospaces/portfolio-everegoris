@@ -1,5 +1,5 @@
-import React from 'react';
-import { ArrowDownRight, Layers, Sparkles, Terminal } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { ArrowDownRight, ArrowLeft, ArrowRight, Layers, Sparkles, Terminal } from 'lucide-react';
 import { ProjectCard } from '../components/shared/ProjectCard';
 import { portfolioProfile, projectsData } from '../data/portfolioData';
 import { ProjectData } from '../types';
@@ -9,6 +9,43 @@ interface HomePageProps {
 }
 
 export const HomePage: React.FC<HomePageProps> = ({ onOpenCaseStudy }) => {
+  const projectsScrollerRef = useRef<HTMLDivElement>(null);
+  const [canScrollProjectsLeft, setCanScrollProjectsLeft] = useState(false);
+  const [canScrollProjectsRight, setCanScrollProjectsRight] = useState(false);
+
+  const scrollProjects = (direction: -1 | 1) => {
+    const scroller = projectsScrollerRef.current;
+    const firstCard = scroller?.firstElementChild as HTMLElement | null;
+    if (!scroller || !firstCard) return;
+
+    const gap = Number.parseFloat(window.getComputedStyle(scroller).columnGap) || 0;
+    scroller.scrollBy({ left: direction * (firstCard.offsetWidth + gap), behavior: 'smooth' });
+  };
+
+  const previewProjects = (direction: -1 | 1) => {
+    projectsScrollerRef.current?.scrollBy({ left: direction * 96, behavior: 'smooth' });
+  };
+
+  useEffect(() => {
+    const scroller = projectsScrollerRef.current;
+    if (!scroller) return;
+
+    const updateScrollHint = () => {
+      setCanScrollProjectsLeft(scroller.scrollLeft > 1);
+      setCanScrollProjectsRight(scroller.scrollLeft + scroller.clientWidth < scroller.scrollWidth - 1);
+    };
+
+    updateScrollHint();
+    scroller.addEventListener('scroll', updateScrollHint, { passive: true });
+    const resizeObserver = new ResizeObserver(updateScrollHint);
+    resizeObserver.observe(scroller);
+
+    return () => {
+      scroller.removeEventListener('scroll', updateScrollHint);
+      resizeObserver.disconnect();
+    };
+  }, []);
+
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
     if (el) {
@@ -53,9 +90,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenCaseStudy }) => {
               <span className="px-3 py-1 rounded-md bg-[#161616] border border-[#262626] text-neutral-300">
                 {portfolioProfile.role}
               </span>
-              <span className="text-neutral-600">/</span>
-              <span className="text-neutral-400">
-                Complex Workflows & Product Systems
+              <span className="px-3 py-1 rounded-md bg-[#161616] border border-[#262626] text-neutral-300">
+                Front-End Developer
               </span>
             </div>
           </div>
@@ -99,20 +135,62 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenCaseStudy }) => {
               </h2>
             </div>
             <p className="text-xs sm:text-sm text-neutral-400 max-w-md font-sans">
-              Three detailed case studies highlighting design decisions, systems architecture, and workflow streamlining.
+              Four detailed case studies highlighting design decisions, systems architecture, and workflow streamlining.
             </p>
           </div>
 
-          {/* Project Cards Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
+          {/* Project Cards Horizontal Rail */}
+          <div className="group/rail relative">
+            <div
+              ref={projectsScrollerRef}
+              id="selected-projects-scroll"
+              role="region"
+              aria-label="Scrollable project case studies"
+              tabIndex={0}
+              className="flex snap-x snap-mandatory gap-6 sm:gap-8 overflow-x-auto overscroll-x-contain pb-6 pr-10 scroll-smooth focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-400"
+            >
             {projectsData.map((project, idx) => (
               <ProjectCard
                 key={project.id}
                 project={project}
                 onOpenCaseStudy={onOpenCaseStudy}
                 index={idx}
+                className="snap-start flex-[0_0_86%] sm:flex-[0_0_68%] lg:flex-[0_0_48%] xl:flex-[0_0_32%]"
               />
             ))}
+            </div>
+            <div className={`absolute inset-y-0 left-0 z-20 w-20 sm:w-24 ${canScrollProjectsLeft ? 'pointer-events-auto' : 'pointer-events-none'}`}>
+              <div aria-hidden="true" className={`pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0a0a0a]/95 via-[#0a0a0a]/65 to-transparent blur-[2px] transition-opacity duration-200 ${canScrollProjectsLeft ? 'opacity-100' : 'opacity-0'}`} />
+              <button
+                type="button"
+                aria-label="Scroll to the previous project"
+                aria-controls="selected-projects-scroll"
+                disabled={!canScrollProjectsLeft}
+                onMouseEnter={() => previewProjects(-1)}
+                onClick={() => scrollProjects(-1)}
+                className="group/left relative flex h-full w-full items-center justify-start pl-4 text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white"
+              >
+                <span className="flex h-12 w-12 items-center justify-center rounded-full border border-[#626262] bg-[#111111]/85 shadow-2xl backdrop-blur-sm opacity-0 transition-opacity duration-200 group-hover/left:opacity-100 group-focus-visible/left:opacity-100">
+                  <ArrowLeft className="h-5 w-5" aria-hidden="true" />
+                </span>
+              </button>
+            </div>
+            <div className={`absolute inset-y-0 right-0 z-20 w-20 sm:w-24 ${canScrollProjectsRight ? 'pointer-events-auto' : 'pointer-events-none'}`}>
+              <div aria-hidden="true" className={`pointer-events-none absolute inset-0 bg-gradient-to-l from-[#0a0a0a]/95 via-[#0a0a0a]/65 to-transparent blur-[2px] transition-opacity duration-200 ${canScrollProjectsRight ? 'opacity-100' : 'opacity-0'}`} />
+              <button
+                type="button"
+                aria-label="Scroll to the next project"
+                aria-controls="selected-projects-scroll"
+                disabled={!canScrollProjectsRight}
+                onMouseEnter={() => previewProjects(1)}
+                onClick={() => scrollProjects(1)}
+                className="group/right relative flex h-full w-full items-center justify-end pr-4 text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white"
+              >
+                <span className="flex h-12 w-12 items-center justify-center rounded-full border border-[#626262] bg-[#111111]/85 shadow-2xl backdrop-blur-sm opacity-0 transition-opacity duration-200 group-hover/right:opacity-100 group-focus-visible/right:opacity-100">
+                  <ArrowRight className="h-5 w-5" aria-hidden="true" />
+                </span>
+              </button>
+            </div>
           </div>
         </div>
       </section>

@@ -6,14 +6,16 @@ interface ProjectCardProps {
   project: ProjectData;
   onOpenCaseStudy: (id: ProjectData['id']) => void;
   index: number;
+  className?: string;
 }
 
-export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onOpenCaseStudy, index }) => {
+export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onOpenCaseStudy, index, className = '' }) => {
   return (
-    <article
+    <a
       id={`project-card-${project.id}`}
+      href={`#${project.id}`}
       onClick={() => onOpenCaseStudy(project.id)}
-      className="group cursor-pointer rounded-2xl bg-[#121212] border border-[#222222] hover:border-neutral-500 overflow-hidden transition-all duration-300 flex flex-col justify-between"
+      className={`group cursor-pointer rounded-2xl bg-[#121212] border border-[#222222] hover:border-neutral-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-300 overflow-hidden transition-colors duration-300 flex flex-col justify-between ${className}`}
     >
       {/* Project Image Container */}
       <div className="relative aspect-16/10 w-full overflow-hidden bg-[#181818] border-b border-[#202020]">
@@ -51,7 +53,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onOpenCaseStu
             <h3 className="text-xl sm:text-2xl font-semibold text-white tracking-tight group-hover:text-neutral-200 transition-colors">
               {project.title}
             </h3>
-            <div className="w-8 h-8 rounded-full bg-[#1c1c1c] border border-[#2a2a2a] flex items-center justify-center text-neutral-400 group-hover:text-white group-hover:bg-neutral-100 group-hover:text-black transition-all shrink-0">
+            <div className="w-8 h-8 rounded-full bg-[#1c1c1c] border border-[#2a2a2a] flex items-center justify-center text-neutral-400 transition-colors shrink-0">
               <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </div>
           </div>
@@ -69,6 +71,6 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onOpenCaseStu
           </span>
         </div>
       </div>
-    </article>
+    </a>
   );
 };

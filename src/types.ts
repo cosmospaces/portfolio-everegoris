@@ -7,10 +7,17 @@ export interface FinalDesignItem {
   title: string;
   description: string;
   image: string;
+  /** Additional screens belonging to the same module, in presentation order. */
+  screens?: string[];
+}
+
+export interface WalkthroughItem {
+  title: string;
+  description: string;
 }
 
 export interface ProjectData {
-  id: 'clinic' | 'maintenance' | 'studentservice';
+  id: 'clinic' | 'supplier-management' | 'maintenance' | 'studentservice';
   title: string;
   subtitle: string;
   shortDescription: string;
@@ -44,6 +51,10 @@ export interface ProjectData {
     steps: string[];
   };
   decisions: ProjectDecision[];
+  walkthrough?: {
+    overview: string;
+    items: WalkthroughItem[];
+  };
   resultsAndReflections: string[];
   finalDesigns: FinalDesignItem[];
 }
@@ -65,11 +76,12 @@ export interface PortfolioProfile {
   focusAreas: FocusArea[];
   contact: {
     email: string;
-    telegram: string;
-    telegramUsername: string;
+    viber: string;
+    viberNumber: string;
     linkedin: string;
     linkedinDisplay: string;
-    facebook: string;
+    github: string;
+    githubUsername: string;
     locationText: string;
   };
 }

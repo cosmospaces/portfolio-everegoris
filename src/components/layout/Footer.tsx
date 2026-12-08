@@ -1,5 +1,5 @@
 import React from 'react';
-import { Mail, Send, Linkedin, Facebook, ArrowUp, ExternalLink } from 'lucide-react';
+import { Mail, Phone, Linkedin, Github, ArrowUp, ExternalLink } from 'lucide-react';
 import { portfolioProfile } from '../../data/portfolioData';
 
 export const Footer: React.FC = () => {
@@ -45,27 +45,6 @@ export const Footer: React.FC = () => {
           </a>
 
           <a
-            href={portfolioProfile.contact.telegram}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group p-5 rounded-xl bg-[#121212] border border-[#222222] hover:border-neutral-500 hover:bg-[#161616] transition-all flex flex-col justify-between"
-          >
-            <div className="flex items-center justify-between text-neutral-400 group-hover:text-white mb-6">
-              <span className="text-xs font-mono uppercase tracking-wider">Telegram</span>
-              <Send className="w-4 h-4 transition-transform group-hover:-translate-y-0.5" />
-            </div>
-            <div>
-              <p className="text-sm text-neutral-300 group-hover:text-white font-mono">
-                {portfolioProfile.contact.telegramUsername}
-              </p>
-              <span className="text-[11px] text-neutral-400 mt-1 flex items-center gap-1">
-                <span>Direct chat</span>
-                <ExternalLink className="w-3 h-3" />
-              </span>
-            </div>
-          </a>
-
-          <a
             href={portfolioProfile.contact.linkedin}
             target="_blank"
             rel="noopener noreferrer"
@@ -87,21 +66,42 @@ export const Footer: React.FC = () => {
           </a>
 
           <a
-            href={portfolioProfile.contact.facebook}
+            href={portfolioProfile.contact.github}
             target="_blank"
             rel="noopener noreferrer"
             className="group p-5 rounded-xl bg-[#121212] border border-[#222222] hover:border-neutral-500 hover:bg-[#161616] transition-all flex flex-col justify-between"
           >
             <div className="flex items-center justify-between text-neutral-400 group-hover:text-white mb-6">
-              <span className="text-xs font-mono uppercase tracking-wider">Facebook</span>
-              <Facebook className="w-4 h-4 transition-transform group-hover:-translate-y-0.5" />
+              <span className="text-xs font-mono uppercase tracking-wider">GitHub</span>
+              <Github className="w-4 h-4 transition-transform group-hover:-translate-y-0.5" />
             </div>
             <div>
               <p className="text-sm text-neutral-300 group-hover:text-white font-mono">
-                HALFBURIED
+                {portfolioProfile.contact.githubUsername}
               </p>
               <span className="text-[11px] text-neutral-400 mt-1 flex items-center gap-1">
-                <span>Social profile</span>
+                <span>View GitHub profile</span>
+                <ExternalLink className="w-3 h-3" />
+              </span>
+            </div>
+          </a>
+
+          <a
+            href={portfolioProfile.contact.viber}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group p-5 rounded-xl bg-[#121212] border border-[#222222] hover:border-neutral-500 hover:bg-[#161616] transition-all flex flex-col justify-between"
+          >
+            <div className="flex items-center justify-between text-neutral-400 group-hover:text-white mb-6">
+              <span className="text-xs font-mono uppercase tracking-wider">Viber</span>
+              <Phone className="w-4 h-4 transition-transform group-hover:-translate-y-0.5" />
+            </div>
+            <div>
+              <p className="text-sm text-neutral-300 group-hover:text-white font-mono">
+                {portfolioProfile.contact.viberNumber}
+              </p>
+              <span className="text-[11px] text-neutral-400 mt-1 flex items-center gap-1">
+                <span>Message on Viber</span>
                 <ExternalLink className="w-3 h-3" />
               </span>
             </div>

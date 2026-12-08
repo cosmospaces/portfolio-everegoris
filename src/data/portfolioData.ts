@@ -49,21 +49,22 @@ export const portfolioProfile: PortfolioProfile = {
   ],
   contact: {
     email: "regoris.stephanieeve.natividad@gmail.com",
-    telegram: "https://t.me/cainsrebirth",
-    telegramUsername: "@cainsrebirth",
+    viber: "viber://chat?number=%2B639765962863",
+    viberNumber: "+63 976 596 2863",
     linkedin: "https://www.linkedin.com/in/stephanie-eve-regoris-7a99ba417/",
     linkedinDisplay: "stephanie-eve-regoris",
-    facebook: "https://www.facebook.com/HALFBURIED/",
+    github: "https://github.com/cosmospaces",
+    githubUsername: "cosmospaces",
     locationText: "Quezon City, Metro Manila"
   }
 };
 
-export const projectsData: ProjectData[] = [
+const projectsInSourceOrder: ProjectData[] = [
   {
     id: "clinic",
     title: "Clinic Inventory & POS",
     subtitle: "Automating clinic records, ensuring accuracy.",
-    shortDescription: "a clinic management system that connects inventory and billing, helping staff monitor supplies and manage patient charges in one organized workflow.",
+    shortDescription: "A clinic management system that connects inventory and billing, helping staff monitor supplies and manage patient charges in one organized workflow.",
     heroDescription: "A digital platform streamlining small to medium clinic operations by replacing manual spreadsheets and handwritten receipts with real-time inventory tracking and automated billing, reducing errors and saving time so staff can focus on patient care.",
     categoryTag: "web system",
     toolsTag: "figma",
@@ -159,10 +160,174 @@ export const projectsData: ProjectData[] = [
     ]
   },
   {
+    id: "supplier-management",
+    title: "Supplier Management System",
+    subtitle: "A clearer workspace for evaluating and managing business partners.",
+    shortDescription: "A centralized platform for evaluating suppliers, couriers, and subcontractors, with connected analytics, compliance tracking, and reporting.",
+    heroDescription: "A centralized platform for managing supplier, courier, and subcontractor evaluations, performance analytics, compliance documents, and reports. Designed to replace fragmented evaluation processes with a connected system that turns employee feedback into structured performance insights while giving different departments access to the tools and information relevant to their responsibilities.",
+    categoryTag: "web application",
+    toolsTag: "figma · typescript",
+    year: "2026",
+    metadata: {
+      duration: "2 MONTHS",
+      madeIn: "FIGMA · REACT · TYPESCRIPT",
+      role: "UI/UX DESIGNER · FRONTEND DEVELOPER",
+      focus: "SYSTEMS DESIGN"
+    },
+    thumbnail: "/supplier-management/cover.png",
+    heroImage: "/supplier-management/cover.png",
+    context: {
+      overview: "Microgenesis manages several types of external business partners, each with different evaluation criteria, operational records, and compliance requirements. Previously, evaluations relied on scattered paper forms and standalone Microsoft Forms surveys, while results and compliance records were maintained through separate processes.",
+      items: [
+        "Couriers and logistics providers",
+        "Inventory suppliers",
+        "On-site subcontractors"
+      ]
+    },
+    problem: {
+      overview: "The challenge was making several interconnected operational processes work together in one system. The original workflows lacked a unified structure across partner management.",
+      points: [
+        "Fragmented evaluation records made consistent review difficult.",
+        "Disconnected insights made scores, rankings, and trends harder to compare.",
+        "Manual compliance monitoring made document requirements and expiry dates harder to track.",
+        "Employees, supervisors, managers, and administrators needed different access by role and department.",
+        "Scattered reporting required information to be brought together from separate sources."
+      ],
+      summary: "The system needed a connected evaluation lifecycle from submission through analysis, reporting, and long-term monitoring."
+    },
+    solution: {
+      overview: "I redesigned the interface and developed its frontend around the system's current navigation: partner records and compliance under Partners, evaluation workflows under Evaluations, and reporting and presentations under Reports. Employees use a separate, designation-based set of modules, with access further scoped by department and account permissions.",
+      points: [
+        "Partners brings Directory records for Couriers, Suppliers, and Subcontractors together with Documents for compliance tracking.",
+        "Evaluations contains Workspace views for Forms, Responses, Coverage, and Category Labels, alongside Archive, Import Responses, and Feedback.",
+        "Dashboard and Analytics show evaluation progress, authorized performance trends, and company rankings.",
+        "Reports provides summary, company, question, executive, and archived report workflows; Present turns selected analytics into a slide deck.",
+        "Users manages accounts, roles, designations, departments, and access overrides, while employee modules vary by designation."
+      ]
+    },
+    process: {
+      overview: "I approached the project as a systems-design problem, aligning the navigation with the current module groups and the different access needs of administrators and employees.",
+      steps: [
+        "Mapped partner records, compliance documents, survey administration, employee submissions, analytics, and reporting as connected workflows.",
+        "Grouped the Admin navigation into Partners (Directory and Documents), Evaluations (Workspace, Archive, Import Responses, and Feedback), and Reports (Reports and Present), with Dashboard, Analytics, and Users as top-level destinations.",
+        "Separated the employee experience by designation: Rank & File, Supervisory, Managerial, Director, and Executive accounts receive different default module sets.",
+        "Connected employee submissions to shared response records and management analytics while keeping results within each user's permitted survey types and response scope.",
+        "Designed role-based access around system roles, designations, and departments, with individual overrides and department access ceilings.",
+        "Developed shared layouts, navigation, interactive components, and module workflows in React and TypeScript."
+      ]
+    },
+    decisions: [
+      {
+        title: "Navigation that matches current module groups",
+        description: "Placed Directory and Documents under Partners, Workspace, Archive, Import Responses, and Feedback under Evaluations, and Reports and Present together, while keeping Dashboard, Analytics, and Users at the top level."
+      },
+      {
+        title: "Role-aware navigation and access",
+        description: "Gave employees default module access by designation, then scoped information by department and survey permissions. Admins can grant individual overrides or set department access ceilings."
+      },
+      {
+        title: "One evaluation structure for three partner types",
+        description: "Brought Courier, Supplier, and Subcontractor evaluations into one system while preserving their different questions, scoring criteria, and requirements."
+      },
+      {
+        title: "Consistent performance measurement",
+        description: "Used a weighted rubric to normalize responses for analytics and comparisons while retaining category-specific evaluation criteria."
+      },
+      {
+        title: "Shared analytics and report scope",
+        description: "Connected submissions, Dashboard summaries, Analytics, company rankings, Reports, and Present while keeping each view within the user's authorized survey types and response scope."
+      },
+      {
+        title: "Visible compliance monitoring",
+        description: "Grouped partner documents in a categorized register with expiry milestones and alerts for missing, expiring, or expired records."
+      },
+      {
+        title: "Shared records and operational history",
+        description: "Structured partner information, evaluation responses, documents, and archived periods as connected records that persist beyond individual sessions."
+      }
+    ],
+    walkthrough: {
+      overview: "The system has two connected, role-aware interfaces: an Admin workspace for managing partners, evaluations, analytics, and reporting, and an employee workspace for completing assigned reviews. Employee module access varies by designation.",
+      items: [
+        {
+          title: "Admin Workspace",
+          description: "Dashboard, Analytics, and Users are top-level destinations. Partners contains Directory and Documents. Evaluations contains Workspace—with Forms, Responses, Coverage, and Category Labels—plus Archive, Import Responses, and Feedback. Reports contains Reports and Present. Notifications are available from the header bell; Profile and Settings open from the account menu. Admins have access to every module and can configure accounts, roles, designations, departments, individual permission overrides, and department access ceilings."
+        },
+        {
+          title: "Employee Workspace",
+          description: "Employees land on a personal Dashboard with assigned work and reminders. Rank & File accounts have Dashboard, Analytics, Survey Forms, Partner Companies, Document Tracker, and Notifications. Supervisory access adds Feedback Hub and Reports; Managerial and Director access also adds Survey Explorer, Present, and Archive Center. Executive access is summary-focused: Dashboard, Analytics, Reports, Present, and Notifications. Employees can also open Profile and Settings. In Survey Forms, they complete assigned reviews for permitted partners. Each successful submission becomes a shared evaluation record that authorized management users can review and that contributes to Analytics, company rankings, and Reports within their permitted survey categories and response scope."
+        }
+      ]
+    },
+    resultsAndReflections: [
+      "Bringing partner evaluations, performance analytics, and compliance monitoring into one application gave the company a more structured way to manage its external business relationships.",
+      "The redesign established a clearer relationship between modules, while role-based access helped organize the experience around the responsibilities of employees, supervisors, managers, and administrators.",
+      "Developing the frontend extended the work beyond individual screens. I considered how information was stored, how modules depended on shared records, how permissions affected navigation, and how actions influenced the rest of the system.",
+      "A key lesson was to think about the full information lifecycle. A dashboard, evaluation form, or report is one part of a larger process; their value comes from how well they work together."
+    ],
+    finalDesigns: [
+      {
+        title: "Dashboard (Admin)",
+        description: "An administrator overview of evaluation progress, results, and recent submissions, scoped to the signed-in user's permitted data.",
+        image: "/supplier-management/dashboard-admin-01-placeholder.svg",
+        screens: [
+          "/supplier-management/dashboard-admin-01-placeholder.svg",
+          "/supplier-management/dashboard-admin-02-placeholder.svg",
+          "/supplier-management/dashboard-admin-03-placeholder.svg"
+        ]
+      },
+      {
+        title: "Directory",
+        description: "A consolidated workspace for partner records, company classifications, branches, and related management actions.",
+        image: "/supplier-management/partner-directory-placeholder.svg"
+      },
+      {
+        title: "Workspace",
+        description: "Workspace under Evaluations groups Forms, Responses, Coverage, and Category Labels for survey setup, submission review, coverage checks, and category naming.",
+        image: "/supplier-management/evaluations-placeholder.svg"
+      },
+      {
+        title: "Analytics",
+        description: "Charts, category breakdowns, comparisons, and weighted scores for reviewing partner performance across submissions and reporting periods.",
+        image: "/supplier-management/analytics-placeholder.svg"
+      },
+      {
+        title: "Documents",
+        description: "A categorized compliance register for monitoring partner documents, expiry status, and records requiring follow-up.",
+        image: "/supplier-management/document-tracker-placeholder.svg"
+      },
+      {
+        title: "Reports and Present",
+        description: "Reports supports summary, company, question, executive, and archived report workflows. Present builds a slide deck from selected analytics.",
+        image: "/supplier-management/reports-placeholder.svg"
+      },
+      {
+        title: "Users",
+        description: "Admins manage employee accounts, roles, designations, departments, individual permission overrides, and department access ceilings.",
+        image: "/supplier-management/account-access-placeholder.svg"
+      },
+      {
+        title: "Dashboard (Employee)",
+        description: "The employee's personal workspace, including a greeting, assigned work, and reminders.",
+        image: "/supplier-management/employee-dashboard-placeholder.svg"
+      },
+      {
+        title: "Survey Forms",
+        description: "Employees find forms assigned to their account and open an evaluation for a permitted partner.",
+        image: "/supplier-management/assigned-evaluations-placeholder.svg"
+      },
+      {
+        title: "Survey Forms: Submission",
+        description: "A structured form guides the employee through respondent details and partner-specific questions before submission.",
+        image: "/supplier-management/evaluation-form-placeholder.svg"
+      }
+    ]
+  },
+  {
     id: "maintenance",
     title: "QCU Maintenance Reporting System",
     subtitle: "Making campus concerns visible and actionable.",
-    shortDescription: "a campus maintenance app that helps students and staff report facility issues, while giving maintenance teams a structured way to track, prioritize, and resolve requests.",
+    shortDescription: "A campus maintenance app that helps students and staff report facility issues, while giving maintenance teams a structured way to track, prioritize, and resolve requests.",
     heroDescription: "A centralized platform for reporting, tracking, and managing maintenance issues across QCU. It replaces informal reports through walk-ins and group chats with a structured system where concerns can be submitted, assigned, monitored, and resolved.",
     categoryTag: "mobile app",
     toolsTag: "figma",
@@ -252,7 +417,7 @@ export const projectsData: ProjectData[] = [
     id: "studentservice",
     title: "University Student Services System",
     subtitle: "Making essential student services easier to find and access.",
-    shortDescription: "a student services platform that brings counseling, events, clubs, and OJT listings into one accessible hub instead of scattered processes.",
+    shortDescription: "A student services platform that brings counseling, events, clubs, and OJT listings into one accessible hub instead of scattered processes.",
     heroDescription: "A unified platform connecting students with counseling, events, clubs, and OJT opportunities across four QCU offices. It replaces scattered information from walk-ins, posters, and bulletin boards with one accessible system for discovering and accessing student services.",
     categoryTag: "web platform",
     toolsTag: "figma",
@@ -346,3 +511,9 @@ export const projectsData: ProjectData[] = [
     ]
   }
 ];
+
+export const projectsData = projectsInSourceOrder.sort((a, b) => {
+  if (a.id === "supplier-management") return -1;
+  if (b.id === "supplier-management") return 1;
+  return Number(b.year) - Number(a.year);
+});

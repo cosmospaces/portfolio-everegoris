@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 929" role="img" aria-labelledby="title desc">
+  <title id="title">Admin dashboard screen 2 of 3 — screenshot placeholder</title>
+  <desc id="desc">Temporary text placeholder for the second admin dashboard screenshot. Replace this file with dashboard-admin-02.png.</desc>
+  <rect width="1920" height="929" fill="#171a1e"/><rect x="30" y="30" width="1860" height="869" rx="18" fill="#121416" stroke="#343a41" stroke-width="2"/>
+  <text x="960" y="414" fill="#ededed" font-family="Arial,sans-serif" font-size="42" text-anchor="middle">ADMIN DASHBOARD</text>
+  <text x="960" y="476" fill="#c7c7c7" font-family="Arial,sans-serif" font-size="26" text-anchor="middle">SCREEN 2</text>
+  <text x="960" y="530" fill="#a3a3a3" font-family="Arial,sans-serif" font-size="20" text-anchor="middle">Temporary placeholder · replace with dashboard-admin-02.png</text>
+</svg>
