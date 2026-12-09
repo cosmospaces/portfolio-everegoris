@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowLeft, ArrowRight, CheckCircle2, ChevronRight, Layers, Maximize2, X, Sparkles } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CheckCircle2, ChevronRight, Layers, X, Sparkles } from 'lucide-react';
 import { ProjectData } from '../types';
 import { projectsData } from '../data/portfolioData';
 import { ClinicInteractiveDemo } from '../components/interactive/ClinicInteractiveDemo';
@@ -370,12 +370,6 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({
                     loading="lazy"
                     className="w-full h-auto object-cover object-top transition-transform duration-500 group-hover:scale-[1.01]"
                   />
-                  <div className="absolute top-4 right-4 flex items-center gap-2 rounded-full bg-[#0a0a0a]/85 pl-3 pr-1.5 py-1.5 text-xs text-white border border-[#343434] opacity-100 transition-opacity">
-                    <span>{design.screens?.length ? 'View all screens' : 'View screen'}</span>
-                    {design.screens && design.screens.length > 1 ? (
-                      <span className="grid size-8 place-items-center rounded-full bg-white text-black"><ArrowRight className="size-4" /></span>
-                    ) : <Maximize2 className="w-4 h-4" />}
-                  </div>
                 </button>
 
                 <figcaption className="p-6 border-t border-[#222222] bg-[#121212]">
@@ -446,15 +440,35 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({
           </button>
 
           <div className="relative w-full max-w-5xl max-h-[85vh] overflow-auto rounded-xl border border-[#333] bg-[#111]" onClick={e => e.stopPropagation()}>
-            <img
-              src={selectedImage.images[selectedImage.index]}
-              alt={`${selectedImage.title}, screen ${selectedImage.index + 1} of ${selectedImage.images.length}`}
-              className="w-full h-auto object-contain max-h-[75vh]"
-            />
-            {selectedImage.images.length > 1 && <>
-              <button type="button" aria-label="Previous screen" onClick={() => setSelectedImage(current => current && ({ ...current, index: (current.index - 1 + current.images.length) % current.images.length }))} className="absolute left-3 top-1/2 -translate-y-1/2 grid size-11 place-items-center rounded-full bg-[#222]/90 text-white border border-[#444] hover:bg-[#333] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"><ArrowLeft className="size-5" /></button>
-              <button type="button" aria-label="Next screen" onClick={() => setSelectedImage(current => current && ({ ...current, index: (current.index + 1) % current.images.length }))} className="absolute right-3 top-1/2 -translate-y-1/2 grid size-11 place-items-center rounded-full bg-[#222]/90 text-white border border-[#444] hover:bg-[#333] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"><ArrowRight className="size-5" /></button>
-            </>}
+            <div className="relative bg-[#111]">
+              <img
+                src={selectedImage.images[selectedImage.index]}
+                alt={`${selectedImage.title}, screen ${selectedImage.index + 1} of ${selectedImage.images.length}`}
+                className="w-full h-auto object-contain max-h-[75vh]"
+              />
+              {selectedImage.images.length > 1 && <>
+                <div className="group/left absolute inset-y-0 left-0 w-24 sm:w-36 flex items-center justify-start pl-3">
+                  <button
+                    type="button"
+                    aria-label="Previous screen"
+                    onClick={() => setSelectedImage(current => current && ({ ...current, index: (current.index - 1 + current.images.length) % current.images.length }))}
+                    className="grid size-11 place-items-center rounded-full bg-[#222]/90 text-white border border-[#444] hover:bg-[#333] opacity-0 group-hover/left:opacity-100 focus-visible:opacity-100 transition-opacity duration-200 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+                  >
+                    <ArrowLeft className="size-5" />
+                  </button>
+                </div>
+                <div className="group/right absolute inset-y-0 right-0 w-24 sm:w-36 flex items-center justify-end pr-3">
+                  <button
+                    type="button"
+                    aria-label="Next screen"
+                    onClick={() => setSelectedImage(current => current && ({ ...current, index: (current.index + 1) % current.images.length }))}
+                    className="grid size-11 place-items-center rounded-full bg-[#222]/90 text-white border border-[#444] hover:bg-[#333] opacity-0 group-hover/right:opacity-100 focus-visible:opacity-100 transition-opacity duration-200 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+                  >
+                    <ArrowRight className="size-5" />
+                  </button>
+                </div>
+              </>}
+            </div>
             <div className="p-4 border-t border-[#222] bg-[#161616]">
               <div className="flex items-center justify-between gap-4">
                 <h4 className="text-sm font-semibold text-white">{selectedImage.title}</h4>

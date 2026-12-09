@@ -171,7 +171,7 @@ const projectsInSourceOrder: ProjectData[] = [
     metadata: {
       duration: "2 MONTHS",
       madeIn: "FIGMA · REACT · TYPESCRIPT",
-      role: "UI/UX DESIGNER · FRONTEND DEVELOPER",
+      role: "UI/UX DESIGNER · FRONTEND DEVELOPER · QA",
       focus: "SYSTEMS DESIGN"
     },
     thumbnail: "/supplier-management/cover.png",
@@ -269,57 +269,145 @@ const projectsInSourceOrder: ProjectData[] = [
       {
         title: "Dashboard (Admin)",
         description: "An administrator overview of evaluation progress, results, and recent submissions, scoped to the signed-in user's permitted data.",
-        image: "/supplier-management/dashboard-admin-01-placeholder.svg",
+        image: "/assets/aistudio/image_83a291c2.png",
         screens: [
-          "/supplier-management/dashboard-admin-01-placeholder.svg",
-          "/supplier-management/dashboard-admin-02-placeholder.svg",
-          "/supplier-management/dashboard-admin-03-placeholder.svg"
+          "/assets/aistudio/image_83a291c2.png",
+          "/assets/aistudio/image_0ed90002.png",
+          "/assets/aistudio/image_a43ac3fc.png"
         ]
       },
       {
         title: "Directory",
         description: "A consolidated workspace for partner records, company classifications, branches, and related management actions.",
-        image: "/supplier-management/partner-directory-placeholder.svg"
-      },
-      {
-        title: "Workspace",
-        description: "Workspace under Evaluations groups Forms, Responses, Coverage, and Category Labels for survey setup, submission review, coverage checks, and category naming.",
-        image: "/supplier-management/evaluations-placeholder.svg"
-      },
-      {
-        title: "Analytics",
-        description: "Charts, category breakdowns, comparisons, and weighted scores for reviewing partner performance across submissions and reporting periods.",
-        image: "/supplier-management/analytics-placeholder.svg"
+        image: "/assets/aistudio/image_c2a7eb26.png",
+        screens: [
+          "/assets/aistudio/image_c2a7eb26.png",
+          "/assets/aistudio/image_eb229678.png",
+          "/assets/aistudio/image_d0b20563.png",
+          "/assets/aistudio/image_7cf8c4a6.png",
+          "/assets/aistudio/image_105a90ad.png"
+        ]
       },
       {
         title: "Documents",
         description: "A categorized compliance register for monitoring partner documents, expiry status, and records requiring follow-up.",
-        image: "/supplier-management/document-tracker-placeholder.svg"
+        image: "/assets/aistudio/image_2581be1a.png",
+        screens: [
+          "/assets/aistudio/image_2581be1a.png",
+          "/assets/aistudio/image_c7c8433d.png",
+          "/assets/aistudio/image_dd7d48d6.png",
+          "/assets/aistudio/image_54f61237.png",
+          "/assets/aistudio/image_bacfef88.png",
+          "/assets/aistudio/image_da16f60e.png",
+          "/assets/aistudio/image_6c3a7ac8.png"
+        ]
       },
       {
-        title: "Reports and Present",
-        description: "Reports supports summary, company, question, executive, and archived report workflows. Present builds a slide deck from selected analytics.",
-        image: "/supplier-management/reports-placeholder.svg"
+        title: "Workspace",
+        description: "Workspace under Evaluations groups Forms, Responses, Coverage, and Category Labels for survey setup, submission review, coverage checks, and category naming.",
+        image: "/assets/aistudio/image_e5706150.png",
+        screens: [
+          "/assets/aistudio/image_e5706150.png",
+          "/assets/aistudio/image_96b19459.png",
+          "/assets/aistudio/image_e860161a.png",
+          "/assets/aistudio/image_29294fcb.png",
+          "/assets/aistudio/image_a7beff26.png",
+          "/assets/aistudio/image_33a62dba.png",
+          "/assets/aistudio/image_ff6cf6dc.png",
+          "/assets/aistudio/image_7f24392a.png",
+          "/assets/aistudio/image_b9fa24f1.png",
+          "/assets/aistudio/image_1f84b35c.png",
+          "/assets/aistudio/image_53566eae.png"
+        ]
+      },
+      {
+        title: "Archive",
+        description: "Archived evaluation periods and historical records preserved for long-term reference and period-over-period review.",
+        image: "/assets/aistudio/image_c57b23d2.png",
+        screens: [
+          "/assets/aistudio/image_c57b23d2.png",
+          "/assets/aistudio/image_f126e49e.png"
+        ]
+      },
+      {
+        title: "Import Responses",
+        description: "Bulk response import workflow for bringing historical or external evaluation records into the unified system.",
+        image: "/assets/aistudio/image_d2d97063.png",
+        screens: [
+          "/assets/aistudio/image_d2d97063.png",
+          "/assets/aistudio/image_64b839dd.png"
+        ]
+      },
+      {
+        title: "Feedback",
+        description: "Centralized review of employee feedback submissions alongside evaluation activity.",
+        image: "/assets/aistudio/image_aebadbcd.png"
+      },
+      {
+        title: "Analytics",
+        description: "Charts, category breakdowns, comparisons, and weighted scores for reviewing partner performance across submissions and reporting periods.",
+        image: "/assets/aistudio/image_48aa2b10.png",
+        screens: [
+          "/assets/aistudio/image_48aa2b10.png",
+          "/assets/aistudio/image_5bdbba66.png",
+          "/assets/aistudio/image_0d1c88b9.png"
+        ]
+      },
+      {
+        title: "Reports",
+        description: "Supports summary, company, question, executive, and archived report workflows scoped to authorized survey data.",
+        image: "/assets/aistudio/image_2ea0349a.png",
+        screens: [
+          "/assets/aistudio/image_2ea0349a.png",
+          "/assets/aistudio/image_45b0b596.png",
+          "/assets/aistudio/image_1f4d8f3f.png"
+        ]
+      },
+      {
+        title: "Present",
+        description: "Builds a structured presentation slide deck directly from selected partner analytics and reporting views.",
+        image: "/assets/aistudio/image_a48bd947.png",
+        screens: [
+          "/assets/aistudio/image_a48bd947.png",
+          "/assets/aistudio/image_5963c9fd.png",
+          "/assets/aistudio/image_96515249.png"
+        ]
       },
       {
         title: "Users",
         description: "Admins manage employee accounts, roles, designations, departments, individual permission overrides, and department access ceilings.",
-        image: "/supplier-management/account-access-placeholder.svg"
+        image: "/assets/aistudio/image_f6a02e22.png",
+        screens: [
+          "/assets/aistudio/image_f6a02e22.png",
+          "/assets/aistudio/image_f560725f.png",
+          "/assets/aistudio/image_27d6cc31.png"
+        ]
       },
       {
         title: "Dashboard (Employee)",
         description: "The employee's personal workspace, including a greeting, assigned work, and reminders.",
-        image: "/supplier-management/employee-dashboard-placeholder.svg"
+        image: "/assets/aistudio/image_89ccbcf7.png",
+        screens: [
+          "/assets/aistudio/image_89ccbcf7.png",
+          "/assets/aistudio/image_0f9dc6d0.png"
+        ]
       },
       {
-        title: "Survey Forms",
-        description: "Employees find forms assigned to their account and open an evaluation for a permitted partner.",
-        image: "/supplier-management/assigned-evaluations-placeholder.svg"
+        title: "Evaluations",
+        description: "Employees find evaluations assigned to their account and complete partner-specific feedback through a guided multi-step submission flow.",
+        image: "/assets/aistudio/image_196d83ba.png",
+        screens: [
+          "/assets/aistudio/image_196d83ba.png",
+          "/assets/aistudio/image_bcdc7143.png",
+          "/assets/aistudio/image_3d7ed4a1.png",
+          "/assets/aistudio/image_8d32fba1.png",
+          "/assets/aistudio/image_15673ad9.png"
+        ]
       },
       {
-        title: "Survey Forms: Submission",
-        description: "A structured form guides the employee through respondent details and partner-specific questions before submission.",
-        image: "/supplier-management/evaluation-form-placeholder.svg"
+        title: "My Submissions",
+        description: "A personal submission history showing the evaluations an employee has completed and submitted.",
+        image: "/assets/aistudio/image_75279b00.png"
       }
     ]
   },

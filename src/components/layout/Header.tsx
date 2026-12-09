@@ -42,13 +42,15 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
               onClick={() => {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="text-left group"
+              aria-label="Stephanie Eve Regoris — scroll to top"
+              className="text-left group flex items-center cursor-pointer"
             >
-              <span className="text-xs sm:text-sm font-semibold tracking-wider text-white uppercase group-hover:text-neutral-300 transition-colors">
-                STEPHANIE EVE REGORIS
-              </span>
-              <span className="hidden sm:inline-block text-[11px] font-mono text-neutral-400 ml-3 uppercase">
-                PORTFOLIO © 2026
+              <span className="relative inline-flex h-8 w-16 items-center justify-center overflow-hidden">
+                <img
+                  src="/assets/aistudio/AdobeExpressPhotos_d9549b8d5cab4912aa811f3cd09145e6_CopyEdited_e9b8a3c1.png"
+                  alt="ser."
+                  className="h-40 w-40 max-w-none shrink-0 object-contain mix-blend-screen transition-opacity group-hover:opacity-80"
+                />
               </span>
             </button>
           )}
