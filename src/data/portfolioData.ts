@@ -251,11 +251,11 @@ const projectsInSourceOrder: ProjectData[] = [
       items: [
         {
           title: "Admin Workspace",
-          description: "Dashboard, Analytics, and Users are top-level destinations. Partners contains Directory and Documents. Evaluations contains Workspace—with Forms, Responses, Coverage, and Category Labels—plus Archive, Import Responses, and Feedback. Reports contains Reports and Present. Notifications are available from the header bell; Profile and Settings open from the account menu. Admins have access to every module and can configure accounts, roles, designations, departments, individual permission overrides, and department access ceilings."
+          description: "Admins have full access to all system modules, including Dashboard, Analytics, Users, Partners, Evaluations, and Reports. They can manage accounts, roles, departments, designations, and user permissions, including individual and department-level access."
         },
         {
           title: "Employee Workspace",
-          description: "Employees land on a personal Dashboard with assigned work and reminders. Rank & File accounts have Dashboard, Analytics, Survey Forms, Partner Companies, Document Tracker, and Notifications. Supervisory access adds Feedback Hub and Reports; Managerial and Director access also adds Survey Explorer, Present, and Archive Center. Executive access is summary-focused: Dashboard, Analytics, Reports, Present, and Notifications. Employees can also open Profile and Settings. In Survey Forms, they complete assigned reviews for permitted partners. Each successful submission becomes a shared evaluation record that authorized management users can review and that contributes to Analytics, company rankings, and Reports within their permitted survey categories and response scope."
+          description: "Employee access depends on their role, with each level having its own set of modules and permissions. Employees can manage assigned evaluations, view partner information, and track documents. Submitted evaluations are shared with authorized management users and used for analytics, company rankings, and reports."
         }
       ]
     },
