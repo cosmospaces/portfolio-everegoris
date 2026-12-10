@@ -1,43 +1,58 @@
-# Stephanie Eve Regoris — UI/UX Design Portfolio
+# Eve Regoris — Portfolio
 
-Personal portfolio for UI/UX designer Stephanie Eve Regoris, based in Quezon City. The site presents selected work focused on designing clear workflows and useful interfaces for complex, everyday systems.
+Personal portfolio showcasing my work in UI/UX design, frontend development, and system design.
 
-## Featured case studies
+🌐 **Live website:** [portfolio-everegoris.vercel.app](https://portfolio-everegoris.vercel.app/)
+
+## About
+
+I'm a UI/UX Designer and Frontend Developer based in Quezon City. I’m interested in creating intuitive interfaces and thoughtful digital experiences. This portfolio features selected projects, case studies, and my approach to designing and building digital products.
+
+## Featured Case Studies
 
 - **Clinic Inventory & POS** — connecting clinic inventory tracking and billing.
 - **Supplier Management System** — organizing partner evaluations, compliance records, and reporting.
 - **QCU Maintenance Reporting System** — helping students and campus staff report and track maintenance concerns.
-- **University Student Services System** — bringing essential student services into a more accessible experience.
+- **University Student Services System** — making essential student services easier to find and access.
 
-Each case study explains its context, problem, design approach, key decisions, and interface designs. The portfolio also includes Stephanie’s background, design focus areas, and contact links.
+## Built With
 
-## Run locally
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- Motion
+- Lucide React
 
-This project uses React, TypeScript, and Vite.
+## Features
 
-**Prerequisite:** Node.js
+- Selected projects and detailed case studies
+- Project context, design decisions, and interface walkthroughs
+- Interactive demos for selected projects
+- About and contact sections
+- Responsive layout
+
+## Getting Started
+
+Clone the repository:
+
+```bash
+git clone https://github.com/cosmospaces/portfolio-everegoris.git
+cd portfolio-everegoris
+```
+
+Install dependencies:
 
 ```bash
 npm install
+```
+
+Start the development server:
+
+```bash
 npm run dev
 ```
 
-Vite serves the site at `http://localhost:3000`.
+## Contact
 
-## Project commands
-
-```bash
-npm run dev      # Start the local development server
-npm run lint     # Check TypeScript types
-npm run build    # Create a production build in dist/
-npm run preview  # Preview the production build locally
-```
-
-## Project structure
-
-- `src/data/portfolioData.ts` — portfolio profile and case study content.
-- `src/pages/` — home and case study pages.
-- `src/components/` — shared layout and interactive case study components.
-- `public/` — portfolio imagery and other static assets.
-
-The site is configured for Vercel deployment, including a rewrite so hash-routed case studies load correctly.
+For collaboration, opportunities, or inquiries, use the contact links on the [live portfolio](https://portfolio-everegoris.vercel.app/).
